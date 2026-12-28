@@ -5,8 +5,7 @@ import TableReservation from "./components/TableReservation";
 import OrderPreorder from "./components/OrderPreorder";
 import OrderStatusTracker from "./components/OrderStatusTracker";
 import AddProductForm from "./components/AddProductForm";
-// import cafeImg from "./assets/cafe.jpg";
-import cafe2Img from "./assets/cafe2.jpg";
+import cafeImg from "./assets/cafe.jpg";
 
 function CafeNavbar({onOpenAddProduct}) {
   const { cart } = useCafe();
@@ -111,7 +110,7 @@ export default function App() {
         <section
           className="hero"
           style={{
-            backgroundImage: `linear-gradient(rgba(25, 14, 13, 0.72), rgba(25, 14, 13, 0.72)), url(${cafe2Img})`,
+            backgroundImage: `linear-gradient(rgba(25, 14, 13, 0.72), rgba(25, 14, 13, 0.72)), url(${cafeImg})`,
             backgroundPosition: "center",
             backgroundSize: "cover",
           }}
