@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { CafeProvider, useCafe } from "./context/CafeContext";
-import { menuItems } from "./data/menuItems";
 import CartDrawer from "./components/CartDrawer";
 import TableReservation from "./components/TableReservation";
 import OrderPreorder from "./components/OrderPreorder";
 import OrderStatusTracker from "./components/OrderStatusTracker";
+import AddProductForm from "./components/AddProductForm";
 import heroImg from "./assets/hero.png";
 
-function CafeNavbar() {
+function CafeNavbar({onOpenAddProduct}) {
   const { cart } = useCafe();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -33,20 +33,30 @@ function CafeNavbar() {
         <a href="#reserva-pedido" onClick={closeMenu}>Reservar Pedido</a>
         <a href="#reservar-mesa" onClick={closeMenu}>Reservar Mesa</a>
         <a href="#estado-pedido" onClick={closeMenu}>Estado</a>
+        <button
+          type="button"
+          className="nav-btn"
+          onClick={() => {
+            closeMenu();
+            onOpenAddProduct();
+          }}
+        >
+          + Producto
+        </button>
       </nav>
     </header>
   );
 }
 
 function CafeMenuGrid() {
-  const { addToCart } = useCafe();
+  const { products, addToCart } = useCafe();
   const [selectedCategory, setSelectedCategory] = useState("Todos");
 
   const categories = ["Todos", "Café", "Fríos", "Repostería"];
   const filtered =
     selectedCategory === "Todos"
-      ? menuItems
-      : menuItems.filter((item) => item.category === selectedCategory);
+      ? products
+      : products.filter((item) => item.category === selectedCategory);
 
   return (
     <section id="menu" className="container section-block">
@@ -91,12 +101,20 @@ function CafeMenuGrid() {
 }
 
 export default function App() {
+  const [isProductModalOpen, setIsProductModalOpen] = useState(false);
   return (
     <CafeProvider>
-      <CafeNavbar />
+      <CafeNavbar onOpenAddProduct={() => setIsProductModalOpen(true)}/>
 
       <main>
-        <section className="hero">
+        <section
+          className="hero"
+          style={{
+            backgroundImage: `linear-gradient(rgba(25, 14, 13, 0.72), rgba(25, 14, 13, 0.72)), url(${heroImg})`,
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+          }}
+        >
           <div className="hero-content">
             <h1>Café de especialidad, pedidos y mesas en un solo lugar</h1>
             <p>
@@ -106,18 +124,24 @@ export default function App() {
           </div>
         </section>
 
-        <CafeMenuGrid />
+        <CafeMenuGrid onOpenAddProduct={() => setIsProductModalOpen(true)}/>
 
         <section className="container section-block">
-          <h2>Pedidos, Reservas y Seguimiento</h2>
+          <h2>Pedidos, Reservas y Gestión</h2>
           <div className="operations-grid">
             <CartDrawer />
             <OrderPreorder />
             <TableReservation />
             <OrderStatusTracker />
+            <AddProductForm />
           </div>
         </section>
       </main>
+
+      <AddProductForm
+        isOpen={isProductModalOpen}
+        onClose={() => setIsProductModalOpen(false)}
+      />
 
       <footer className="footer">
         <p>Aroma &amp; Grano • Atención todos los días</p>

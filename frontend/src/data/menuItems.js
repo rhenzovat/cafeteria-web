@@ -26,5 +26,13 @@ export const menuItems = [
     category: "Repostería",
     price: 10.0,
     description: "Hojaldre horneado en casa relleno de crema de almendras."
+  },
+
+  {
+    id:5,
+    name: "Latte de Canela y Miel",
+    category: "Café",
+    price: 12.0,
+    description: "Espresso suave con leche cremosa, toque de canela y miel natural."
   }
 ];

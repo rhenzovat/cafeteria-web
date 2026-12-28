@@ -1,10 +1,26 @@
 import { createContext, useContext, useState } from "react";
+import { menuItems as initialMenu } from "../data/menuItems";
 
 const CafeContext = createContext();
 
 export function CafeProvider({ children }) {
+  const [products, setProducts] = useState(initialMenu);
   const [cart, setCart] = useState([]);
   const [lastOrderCode, setLastOrderCode] = useState("");
+
+
+  //para agregar un cafe mas a la carta
+
+  const addProduct = (newProduct) => {
+    setProducts((prev) => [
+      ...prev,
+      {
+        ...newProduct,
+        id: Date.now(), // ID temporal hasta que venga de la BD
+        price: Number(newProduct.price),
+      },
+    ]);
+  };
 
   const addToCart = (product) => {
     setCart((prev) => {
@@ -33,6 +49,8 @@ export function CafeProvider({ children }) {
   return (
     <CafeContext.Provider
       value={{
+        products,
+        addProduct,
         cart,
         total,
         addToCart,
