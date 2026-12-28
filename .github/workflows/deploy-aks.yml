@@ -3,7 +3,11 @@ name: Deploy React a Azure AKS
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:
+    paths:
+      - 'frontend/**'
+      - 'k8s/**'
+      - .github/workflows/deploy-aks.yml
+  workflow_dispatch: null
 
 permissions:
   id-token: write
